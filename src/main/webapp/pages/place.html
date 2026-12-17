@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>어디 가지? · ChoiceMate</title>
+  <link rel="stylesheet" href="/choicemate/css/common.css">
+  <link rel="stylesheet" href="/choicemate/css/components.css">
+</head>
+<body>
+<header class="cm-header">
+  <a href="/choicemate/index.html" class="helper">← 메인으로</a>
+  <h2 style="margin:8px 0 0">어디 가지?</h2>
+</header>
+
+<main class="container vstack">
+  <section class="card vstack" id="placeForm">
+    <div class="vstack">
+      <div class="label">목적</div>
+      <div class="hstack">
+        <select id="purposeSel" class="input" style="flex:1">
+          <option>데이트</option>
+          <option>공부</option>
+          <option>혼자</option>
+          <option>친구모임</option>
+          <option>가족</option>
+          <option>비즈니스</option>
+        </select>
+        <input id="purposeCustom" class="input" placeholder="직접 입력" style="flex:1">
+      </div>
+    </div>
+
+    <div class="vstack">
+      <div class="label">분위기</div>
+      <input id="atmosphere" class="input" placeholder="예: 조용한, 감성적인, 활기찬">
+    </div>
+
+    <div class="vstack">
+      <div class="label">장소 유형 (복수 선택 가능)</div>
+      <div class="hstack" id="ptypeChips" style="flex-wrap:wrap;gap:8px">
+        <button class="btn" data-val="카페">카페</button>
+        <button class="btn" data-val="음식점">음식점</button>
+        <button class="btn" data-val="공원">공원</button>
+        <button class="btn" data-val="전시/문화">전시/문화</button>
+        <button class="btn" data-val="쇼핑">쇼핑</button>
+      </div>
+      <input class="input" id="ptypeCustom" placeholder="직접 입력 (쉼표로 여러 개)">
+    </div>
+
+    <div class="vstack">
+      <div class="label">지역</div>
+      <input id="location" class="input" placeholder="예: 성수, 홍대, 강남">
+    </div>
+
+    <button class="btn btn-primary" id="btnPlace">추천 받기</button>
+    <div class="loader"><div class="spinner"></div></div>
+  </section>
+
+  <section class="card" id="placeResult" style="display:none">
+    <h3 style="margin:4px 0 10px">추천 결과</h3>
+    <div id="placeWrap"></div>
+    <div class="loader"><div class="spinner"></div></div>
+  </section>
+</main>
+
+<div class="snackbar"></div>
+<script type="module" src="/choicemate/js/pages/place.js"></script>
+</body>
+</html>

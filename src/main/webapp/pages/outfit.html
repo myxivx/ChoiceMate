@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>뭐 입지? · ChoiceMate</title>
+  <link rel="stylesheet" href="/choicemate/css/common.css">
+  <link rel="stylesheet" href="/choicemate/css/components.css">
+</head>
+<body>
+<header class="cm-header">
+  <a href="/choicemate/index.html" class="helper">← 메인으로</a>
+  <h2 style="margin:8px 0 0">뭐 입지?</h2>
+</header>
+
+<main class="container vstack">
+  <section class="card vstack" id="outfitForm">
+    <div class="label">현재 위치 날씨를 기반으로 추천해 드립니다.</div>
+    <div class="helper" id="weatherHint">위치 권한을 허용해주세요.</div>
+
+    <div class="vstack">
+      <div class="label">스타일 (복수 선택 가능)</div>
+      <div class="hstack" id="styleChips" style="flex-wrap:wrap;gap:8px">
+        <button class="btn" data-val="캐주얼">캐주얼</button>
+        <button class="btn" data-val="포멀">포멀</button>
+        <button class="btn" data-val="스트릿">스트릿</button>
+        <button class="btn" data-val="미니멀">미니멀</button>
+        <button class="btn" data-val="스포티">스포티</button>
+      </div>
+      <input class="input" id="styleCustom" placeholder="직접 입력 (쉼표 구분)">
+    </div>
+
+    <div class="vstack">
+      <div class="label">상황</div>
+      <input id="occasion" class="input" placeholder="예: 데이트, 출근, 수업">
+    </div>
+
+    <button class="btn btn-primary" id="btnOutfit">추천 받기</button>
+    <div class="loader"><div class="spinner"></div></div>
+  </section>
+
+  <section class="card" id="outfitResult" style="display:none">
+    <h3 style="margin:4px 0 10px">추천 결과</h3>
+    <div id="outfitWrap"></div>
+    <div class="loader"><div class="spinner"></div></div>
+  </section>
+</main>
+
+<div class="snackbar"></div>
+<script type="module" src="/choicemate/js/pages/outfit.js"></script>
+</body>
+</html>

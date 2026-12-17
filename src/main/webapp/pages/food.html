@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>뭐 먹지? · ChoiceMate</title>
+  <link rel="stylesheet" href="/choicemate/css/common.css">
+  <link rel="stylesheet" href="/choicemate/css/components.css">
+</head>
+<body>
+<header class="cm-header">
+  <a href="/choicemate/index.html" class="helper">← 메인으로</a>
+  <h2 style="margin:8px 0 0">뭐 먹지?</h2>
+</header>
+
+<main class="container vstack">
+  <section class="card vstack" id="formSec">
+    <div class="label">상황/기분</div>
+    <input class="input" id="mood" placeholder="예: 든든하고 따뜻한 게 먹고 싶어">
+
+    <div class="vstack">
+      <div class="label">선호 (복수 선택 가능)</div>
+      <div class="hstack" style="flex-wrap:wrap;gap:8px" id="cuisineChips">
+        <button type="button" class="btn" data-val="한식">한식</button>
+        <button type="button" class="btn" data-val="일식">일식</button>
+        <button type="button" class="btn" data-val="중식">중식</button>
+        <button type="button" class="btn" data-val="양식">양식</button>
+        <button type="button" class="btn" data-val="분식">분식</button>
+      </div>
+      <input class="input" id="cuisineCustom" placeholder="직접 입력 (쉼표로 여러 개)">
+    </div>
+
+    <div class="vstack">
+      <div class="label">인원</div>
+      <div class="hstack">
+        <select id="peopleSel" class="input" style="flex:1">
+          <option value="">선택 없음</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+        <input class="input" id="peopleCustom" inputmode="numeric" placeholder="직접 입력 (숫자)" style="flex:1">
+      </div>
+    </div>
+
+    <div class="vstack">
+      <div class="label">제외</div>
+      <input class="input" id="exclude" placeholder="예: 매운 거, 해산물">
+    </div>
+
+    <button class="btn btn-primary" id="btnRecommend">추천 받기</button>
+    <div class="loader"><div class="spinner"></div></div>
+  </section>
+
+  <section class="card" id="resultSec" style="display:none">
+    <h3 style="margin:4px 0 10px">추천 결과</h3>
+    <div id="resultWrap"></div>
+    <hr class="sep">
+    <div id="followUp" style="display:none" class="vstack">
+      <div class="label">근처 맛집을 찾아드릴까요?</div>
+      <div class="hstack">
+        <button class="btn btn-secondary" id="btnNearby">네, 찾아주세요</button>
+        <button class="btn" id="btnSkip">괜찮아요</button>
+      </div>
+    </div>
+    <div class="loader"><div class="spinner"></div></div>
+  </section>
+</main>
+
+<div class="snackbar" aria-live="polite"></div>
+<script type="module" src="/choicemate/js/pages/food.js"></script>
+</body>
+</html>
