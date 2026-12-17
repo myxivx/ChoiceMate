@@ -1,0 +1,14 @@
+
+.env
+**/.env
+target/
+*.class
+*.war
+*.log
+.metadata/
+.settings/
+.project
+.classpath
+Servers/
+.idea/
+.vscode/
